@@ -1,10 +1,10 @@
-# Smart Analysis of Football First Touch ⚽🤖
+# Smart Analysis of Football First Touch 
 
 An AI-powered system designed to objectively evaluate a football player's first-touch quality using Computer Vision and Machine Learning. By analyzing 2D video footage, the system tracks the ball and player to compute mechanical physics metrics and classify the touch as Good, Poor, or Under Pressure.
 
 ---
 
-## 🚀 Features
+## Features
 - **Object Detection:** Real-time tracking of the football and receiving player using **YOLOv8**.
 - **Trajectory Smoothing:** Mathematical spatial smoothing using **Linear Interpolation** to handle dropped frames and motion blur.
 - **Physics Engine:** Custom extraction of 4 key kinematic metrics:
@@ -17,7 +17,7 @@ An AI-powered system designed to objectively evaluate a football player's first-
 
 ---
 
-## 🛠️ Technology Stack
+##  Technology Stack
 - **Core:** Python 3.9+
 - **Computer Vision:** Ultralytics (YOLOv8), OpenCV
 - **Machine Learning:** Scikit-Learn, Pandas, NumPy
@@ -26,28 +26,23 @@ An AI-powered system designed to objectively evaluate a football player's first-
 
 ---
 
-## 📦 Installation
+##  Installation
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/Sohilshaik07/first_touch_machine_vision_project.git
-   cd first_touch_machine_vision_project
-   ```
 
-2. **Create a virtual environment (Optional but Recommended):**
+1. **Create a virtual environment (Optional but Recommended):**
    ```bash
    python -m venv venv
    source venv/bin/activate  # On Windows: venv\Scripts\activate
    ```
 
-3. **Install dependencies:**
+2. **Install dependencies:**
    ```bash
    pip install -r requirements.txt
    ```
 
 ---
 
-## 🖥️ Usage
+##  Usage
 
 To launch the analysis dashboard, run:
 ```bash
@@ -57,27 +52,10 @@ streamlit run demo_app.py
 2. Click **"Run AI Analysis"**.
 3. View the neon-annotated video, trajectory lines, and the final **First-Touch Score (0-10)**.
 
----
 
-## 📐 Architecture
-The system operates as a hybrid pipeline:
-`Video Input` ➔ `YOLOv8 Detection` ➔ `Linear Interpolation Smoothing` ➔ `Physics Feature Extraction` ➔ `Random Forest Classification` ➔ `Streamlit UI Output`
 
----
-
-## 📊 Dataset & Accuracy
+##  Dataset & Accuracy
 - **Dataset:** 200 custom annotated clips (70 Good, 65 Poor, 65 Pressure).
 - **Detection Accuracy:** 0.941 mAP50.
 - **Classification Accuracy:** 90.8% on a 98-sample holdout test set.
 
----
-
-## 📝 Document Contributors
-- **Member 1:** Data Engineering & YOLO fine-tuning.
-- **Member 2:** Physics Engine & Feature Engineering.
-- **Member 3:** ML Classification & Streamlit Application.
-
----
-
-## ⚠️ Disclaimer
-This project was developed for academic research and coaching analysis. It works best with side-on camera angles and consistent lighting.
