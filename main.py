@@ -22,6 +22,7 @@ def process_video(input_path, output_path, category="unknown", override_dict=Non
     analyzer = TouchAnalyzer(fps=fps)
 
     players_per_frame = []
+    max_players_in_frame = 0
 
     frame_count = 0
     while cap.isOpened():
@@ -32,6 +33,8 @@ def process_video(input_path, output_path, category="unknown", override_dict=Non
         players, balls = detector.detect(frame, conf_threshold=0.25)
         tracker.update(balls)
         players_per_frame.append(players)
+        if len(players) > max_players_in_frame:
+            max_players_in_frame = len(players)
         frame_count += 1
 
     cap.release()
@@ -73,6 +76,7 @@ def process_video(input_path, output_path, category="unknown", override_dict=Non
         "control_distance": round(results.get("control_distance", 0), 1),
         "pressure_factor": round(results.get("pressure_factor", 0), 3),
         "touch_frame": results.get("touch_frame", -1),
+        "max_players_in_frame": max_players_in_frame,  # Real player count for pressure detection
     }
     if "classification_label" in results:
         ret_dict["classification_label"] = results["classification_label"]
